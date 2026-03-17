@@ -1,0 +1,53 @@
+# Diffusion Policy Configuration
+
+# Environment
+env:
+  name: "Lift"  # or "PickPlaceCan", "Stack", etc.
+  robot: "Panda"
+  control_freq: 20
+  camera_height: 84
+  camera_width: 84
+  camera_names: ["frontview"]
+  has_renderer: true
+  has_offscreen_renderer: true
+
+# Data Collection
+data:
+  output_path: "demonstrations.zarr"
+  num_episodes: 100
+  max_steps_per_episode: 500
+  action_scale:
+    pos: 0.01      # 1cm per step
+    rot: 0.05      # ~3 degrees
+    gripper: 1.0
+
+# Dataset
+dataset:
+  history_len: 4
+  horizon: 8
+  batch_size: 32
+  num_workers: 4
+  train_split: 0.9
+
+# Model
+model:
+  action_dim: 5
+  cond_dim: 256
+  hidden_dim: 256
+  num_diffusion_steps: 100
+  beta_start: 0.0001
+  beta_end: 0.02
+
+# Training
+training:
+  num_epochs: 100
+  learning_rate: 1e-4
+  weight_decay: 1e-6
+  gradient_clip: 1.0
+  save_every: 10
+  device: "cuda"  # or "cpu"
+  
+# Inference
+inference:
+  num_inference_steps: 20
+  action_queue_size: 8
